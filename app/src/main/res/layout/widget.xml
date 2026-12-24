@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp" android:background="#000000">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+    <TextView android:id="@+id/head" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:padding="4dp" android:text="Free Watcher" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/refresh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="4dp" android:text="↻ Refresh" android:textColor="#FFFFFF"/>
+  </LinearLayout>
+  <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="Tap Refresh to load games" android:textColor="#B5B5B5"/>
+  <GridView android:id="@+id/grid" android:layout_width="match_parent" android:layout_height="match_parent" android:numColumns="2" android:visibility="gone"/>
+  <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@null" android:visibility="gone"/>
+</LinearLayout>

@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.freewatcher.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.freewatcher.app'
+        minSdk 33
+        targetSdk 36
+        versionCode = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+        versionName = "1.0.${versionCode}"
+    }
+    signingConfigs {
+        release {
+            storeFile file('release.p12')
+            storeType 'pkcs12'
+            storePassword System.getenv('KEY_PASS')
+            keyAlias 'freewatcher'
+            keyPassword System.getenv('KEY_PASS')
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds = false }
+}

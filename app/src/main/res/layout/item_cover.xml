@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/item" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="4dp">
+  <ImageView android:id="@+id/cover" android:layout_width="match_parent" android:layout_height="140dp" android:scaleType="fitCenter" android:contentDescription="@null"/>
+  <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textSize="13sp"/>
+  <TextView android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:textSize="11sp"/>
+</LinearLayout>
