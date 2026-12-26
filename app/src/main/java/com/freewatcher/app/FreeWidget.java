@@ -5,7 +5,6 @@ import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.*;
 import android.graphics.Bitmap;
-import android.net.Uri;
 import android.view.View;
 import android.widget.RemoteViews;
 import android.widget.Toast;
@@ -24,7 +23,7 @@ public class FreeWidget extends AppWidgetProvider {
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         RefreshJob.daily(c);
-        if (!Store.prefs(c).contains("json")) RefreshJob.now(c);
+        if (!Store.prefs(c).contains("c_epic")) RefreshJob.now(c);
         render(c);
     }
 
@@ -38,7 +37,7 @@ public class FreeWidget extends AppWidgetProvider {
         List<Store.Game> games = Store.visible(c);
 
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
-        v.setInt(android.R.id.background, "setBackgroundColor", dark ? 0xFF000000 : 0xFFFFFFFF);
+        v.setInt(android.R.id.background, "setBackgroundColor", dark ? 0xFF17141F : 0xFFF4F2F8);
         v.setTextColor(R.id.head, fg);
         v.setTextColor(R.id.refresh, fg);
         v.setTextColor(R.id.empty, sub);
@@ -51,20 +50,22 @@ public class FreeWidget extends AppWidgetProvider {
         for (Store.Game g : games) {
             RemoteViews it = new RemoteViews(c.getPackageName(), covers ? R.layout.item_cover : R.layout.item_row);
             it.setTextViewText(R.id.title, g.title);
-            it.setTextViewText(R.id.date, (g.upcoming ? "Soon: " : "Now: ") + Store.time(g.start, "MMM d") + " to " + Store.time(g.end, "MMM d"));
+            it.setTextViewText(R.id.date, g.label());
+            it.setInt(R.id.item, "setBackgroundResource", dark ? R.drawable.card_dark : R.drawable.card_light);
             it.setTextColor(R.id.title, fg);
             it.setTextColor(R.id.date, sub);
             if (covers) {
                 Bitmap b = Store.cover(c, g);
                 if (b != null) it.setImageViewBitmap(R.id.cover, b);
             }
-            it.setOnClickFillInIntent(R.id.item, new Intent().setData(Uri.parse(g.url)));
+            it.setOnClickFillInIntent(R.id.item, new Intent().setData(Store.link(g)));
             items.addItem(n++, it);
+            if (n == 8) break;
         }
         int list = covers ? R.id.grid : R.id.list;
         v.setRemoteAdapter(list, items.build());
         v.setPendingIntentTemplate(list, PendingIntent.getActivity(c, 2,
-                new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                new Intent(c, DetailActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         v.setOnClickPendingIntent(R.id.head, PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
         v.setOnClickPendingIntent(R.id.refresh, PendingIntent.getBroadcast(c, 0,
